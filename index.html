@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>תסלחי לי?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 500px;
+            width: 100%;
+            padding: 60px 40px;
+            text-align: center;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .emoji {
+            font-size: 80px;
+            margin-bottom: 30px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        h1 {
+            color: #764ba2;
+            font-size: 3em;
+            margin-bottom: 50px;
+            font-weight: 300;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            min-height: 60px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+
+        .btn-yes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            min-width: 150px;
+        }
+
+        .btn-yes:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-no {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+            min-width: 150px;
+        }
+
+        .btn-no:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .success-message {
+            margin-top: 40px;
+            font-size: 1.3em;
+            color: #4caf50;
+            font-weight: 600;
+            display: none;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .celebration {
+            font-size: 3em;
+            margin-top: 20px;
+            display: none;
+            animation: spin 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes spin {
+            from {
+                transform: rotate(0) scale(0);
+            }
+            to {
+                transform: rotate(360deg) scale(1);
+            }
+        }
+
+        .sad-face {
+            font-size: 2em;
+            margin-top: 20px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 2.2em;
+            }
+
+            button {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">🥺</div>
+        
+        <h1>תסלחי לי?</h1>
+
+        <div class="buttons-container">
+            <button class="btn-yes" onclick="clickYes()">כן ❤️</button>
+            <button class="btn-no" id="noBtn" onclick="moveNoBtn()">לא</button>
+        </div>
+
+        <div id="successMsg" class="success-message">
+            יאממ!!! תודה רבה!!! 🎉
+            <div class="celebration">🎊✨💖</div>
+        </div>
+    </div>
+
+    <script>
+        function moveNoBtn() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // קואורדינטות אקראיות
+            const randomX = Math.random() * 200 - 100;
+            const randomY = Math.random() * 200 - 100;
+            
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        function clickYes() {
+            const successMsg = document.getElementById('successMsg');
+            const container = document.querySelector('.container');
+            const noBtn = document.getElementById('noBtn');
+            
+            successMsg.style.display = 'block';
+            noBtn.style.display = 'none';
+            
+            // שינוי הפנים
+            document.querySelector('.emoji').textContent = '😍';
+            
+            // אפקט של קונפטי
+            createConfetti();
+        }
+
+        // עוד ניסיון להזיז את הכפתור כשמעבירים עכבר
+        document.addEventListener('mousemove', function(event) {
+            const noBtn = document.getElementById('noBtn');
+            if (noBtn.style.display !== 'none') {
+                const rect = noBtn.getBoundingClientRect();
+                const distance = Math.sqrt(
+                    Math.pow(event.clientX - (rect.left + rect.width/2), 2) +
+                    Math.pow(event.clientY - (rect.top + rect.height/2), 2)
+                );
+                
+                // אם העכבר קרוב מדי (50 פיקסל)
+                if (distance < 80) {
+                    const randomX = Math.random() * 250 - 125;
+                    const randomY = Math.random() * 250 - 125;
+                    noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+                }
+            }
+        });
+
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.innerHTML = '🎉';
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * window.innerWidth + 'px';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = '30px';
+                confetti.style.pointerEvents = 'none';
+                confetti.style.zIndex = '9999';
+                
+                document.body.appendChild(confetti);
+                
+                const duration = 2 + Math.random() * 1;
+                const xDrift = (Math.random() - 0.5) * 200;
+                
+                let position = -50;
+                const startTime = Date.now();
+                
+                function animate() {
+                    const elapsed = (Date.now() - startTime) / 1000;
+                    position = -50 + (window.innerHeight + 100) * (elapsed / duration);
+                    confetti.style.top = position + 'px';
+                    confetti.style.left = (parseFloat(confetti.style.left) + xDrift / (duration * 60)) + 'px';
+                    confetti.style.opacity = 1 - (elapsed / duration);
+                    
+                    if (elapsed < duration) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        confetti.remove();
+                    }
+                }
+                animate();
+            }
+        }
+    </script>
+</body>
+</html>
